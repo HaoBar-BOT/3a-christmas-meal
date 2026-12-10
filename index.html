@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3A班 12/24 聖誕餐 ★點調查★</title>
+  <style>
+    :root {
+      --red-primary: #c92a2a;
+      --red-dark: #9b1c1c;
+      --green-primary: #1b6b3a;
+      --green-dark: #124a27;
+      --gold: #f59f00;
+      --wood-light: #e6b87d;
+      --wood-dark: #b07d44;
+      --wood-border: #784f21;
+      --cream-bg: #fffdf7;
+      --pink-card: #fff0f3;
+      --pink-border: #ffccd5;
+      --text-main: #2b2d42;
+      --text-muted: #5c6378;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #fff5f5 0%, #f1f8f4 55%, #e8f3ee 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 12px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 背景雪花裝飾 */
+    .snow-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 2px, transparent 3px),
+        radial-gradient(circle, rgba(201, 42, 42, 0.08) 2px, transparent 3px),
+        radial-gradient(circle, rgba(27, 107, 58, 0.08) 2px, transparent 3px);
+      background-size: 90px 90px, 130px 130px, 110px 110px;
+      background-position: 0 0, 40px 60px, 70px 20px;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 聖誕木牌海報頁首 */
+    .poster-header {
+      background: linear-gradient(135deg, #d9383a 0%, #b82224 100%);
+      border-radius: 24px 24px 16px 16px;
+      padding: 22px 16px 26px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(155, 28, 28, 0.22);
+      position: relative;
+      border: 4px solid #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .header-deco {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 2rem;
+      padding: 0 10px;
+      margin-bottom: -8px;
+    }
+
+    .wood-sign {
+      background: repeating-linear-gradient(
+        0deg,
+        #e8bc82,
+        #e8bc82 14px,
+        #dfa968 14px,
+        #dfa968 28px
+      );
+      border: 4px solid var(--wood-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.5), 0 6px 0 var(--wood-border);
+      position: relative;
+    }
+
+    .class-badge {
+      display: inline-block;
+      background: var(--green-primary);
+      color: #fff;
+      font-size: 1.45rem;
+      font-weight: 900;
+      padding: 3px 20px;
+      border-radius: 999px;
+      border: 3px solid #fff;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+
+    .poster-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow:
+        -2px -2px 0 #5c330a,
+         2px -2px 0 #5c330a,
+        -2px  2px 0 #5c330a,
+         2px  2px 0 #5c330a,
+         0px  4px 6px rgba(0,0,0,0.35);
+      line-height: 1.25;
+      letter-spacing: 1px;
+    }
+
+    .poster-subtitle {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fff9db;
+      text-shadow:
+        -1.5px -1.5px 0 #5c330a,
+         1.5px -1.5px 0 #5c330a,
+        -1.5px  1.5px 0 #5c330a,
+         1.5px  1.5px 0 #5c330a;
+      margin-top: 4px;
+      letter-spacing: 3px;
+    }
+
+    .star-gold {
+      color: #ffd43b;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+
+    /* 主卡片容器 */
+    .main-card {
+      background: var(--cream-bg);
+      border-radius: 22px;
+      border: 3px dashed #e06d6d;
+      padding: 22px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 密碼通關畫面 */
+    .gate-box {
+      text-align: center;
+      padding: 20px 12px 14px;
+    }
+
+    .gate-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .gate-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--red-dark);
+      margin-bottom: 8px;
+    }
+
+    .gate-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .gate-input-wrap {
+      max-width: 280px;
+      margin: 0 auto 14px;
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: center;
+      border: 2.5px solid #ced4da;
+      border-radius: 14px;
+      outline: none;
+      letter-spacing: 3px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .gate-input:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 4px rgba(201, 42, 42, 0.14);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d63333 0%, #b01e1e 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 26px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(176, 30, 30, 0.28);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(176, 30, 30, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #218246 0%, #155c30 100%);
+      box-shadow: 0 5px 14px rgba(21, 92, 48, 0.25);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 2px solid #dee2e6;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      border-color: #adb5bd;
+      background: #f8f9fa;
+    }
+
+    .gate-footer-link {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed #dee2e6;
+      text-align: right;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--green-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* 導覽分頁 */
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .nav-tab {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 2px solid #e9ecef;
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-tab.active {
+      background: var(--green-primary);
+      color: #fff;
+      border-color: var(--green-primary);
+      box-shadow: 0 4px 12px rgba(27, 107, 58, 0.25);
+    }
+
+    /* 活動說明區塊 */
+    .intro-text {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #343a40;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .highlight-red {
+      color: var(--red-primary);
+      font-weight: 900;
+    }
+
+    /* 固定套餐內容框 */
+    .combo-box {
+      background: #fffdf0;
+      border: 2.5px dashed #f59f00;
+      border-radius: 18px;
+      padding: 16px 14px 14px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .ribbon-tag {
+      background: var(--red-primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 5px 18px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 8px rgba(201, 42, 42, 0.25);
+    }
+
+    .combo-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .combo-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 2.2rem;
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #ffe066;
+    }
+
+    .combo-list {
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #2b2d42;
+      line-height: 1.6;
+    }
+
+    /* 表單欄位 */
+    .form-section {
+      margin-bottom: 20px;
+    }
+
+    .section-banner {
+      background: #e64980;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-align: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .section-banner .num-big {
+      color: #ffe066;
+      font-size: 1.25rem;
+      margin: 0 3px;
+    }
+
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .meal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meal-card {
+      background: var(--pink-card);
+      border: 2.5px solid var(--pink-border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.18s;
+      position: relative;
+      user-select: none;
+    }
+
+    .meal-card:hover {
+      border-color: #ff8787;
+      transform: translateY(-1px);
+    }
+
+    .meal-card.selected {
+      background: #fff5f5;
+      border-color: var(--red-primary);
+      box-shadow: 0 4px 14px rgba(201, 42, 42, 0.2);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2.5px solid #adb5bd;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .meal-card.selected .check-box {
+      background: var(--red-primary);
+      border-color: var(--red-primary);
+    }
+
+    .meal-emoji {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .meal-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #2b2d42;
+      line-height: 1.3;
+    }
+
+    /* 注意事項條 */
+    .notice-bar {
+      background: #ebfbee;
+      border: 2px solid #8ce99a;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #1b6b3a;
+      margin-bottom: 20px;
+    }
+
+    .notice-icon {
+      background: var(--red-primary);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* 身份與姓名輸入區 */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: #f8f9fa;
+      border: 2px dashed #adb5bd;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .identity-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: #343a40;
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 11px 12px;
+      border: 2px solid #ced4da;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: #fff;
+      outline: none;
+    }
+
+    .field-control:focus {
+      border-color: var(--green-primary);
+    }
+
+    .existing-hint {
+      background: #fff9db;
+      border: 1.5px solid #fcc419;
+      color: #8f5d00;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .submit-area {
+      text-align: center;
+    }
+
+    .submit-area .btn-primary {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.15rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-primary);
+    }
+
+    /* 狀態提示橫幅 */
+    .sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #e7f5ff;
+      border: 1.5px solid #74c0fc;
+      color: #1864ab;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* 報表區塊樣式 */
+    .report-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e9ecef;
+    }
+
+    .report-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--green-dark);
+    }
+
+    .report-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 2px solid #e9ecef;
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--red-primary);
+    }
+
+    .kpi-val.green {
+      color: var(--green-primary);
+    }
+
+    .stats-box {
+      background: #fff;
+      border: 2px solid #e9ecef;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stats-box h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #2b2d42;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #f1f3f5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fa5252, #c92a2a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .sides-summary {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #dee2e6;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unfilled-box {
+      background: #fff9db;
+      border: 2px solid #ffe066;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #ced4da;
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--text-main);
+      color: #fff;
+      border-color: var(--text-main);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid #dee2e6;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid #f1f3f5;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8f9fa;
+      font-weight: 800;
+      color: #495057;
+    }
+
+    .badge-done {
+      background: #d3f9d8;
+      color: #1b6b3a;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .badge-pending {
+      background: #ffe3e3;
+      color: #c92a2a;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .mini-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .mini-btn.danger {
+      color: #c92a2a;
+      border-color: #ffa8a8;
+    }
+
+    /* 彈窗 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      border: 3px solid var(--green-primary);
+    }
+
+    /* Toast 提示 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #212529;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      .nav-tabs, .report-actions, .filter-bar, .sync-banner, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .main-card {
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-bg"></div>
+
+  <div class="container">
+    <!-- 聖誕木牌海報頁首 -->
+    <header class="poster-header">
+      <div class="header-deco">
+        <span>🎅</span>
+        <span class="class-badge">3A班</span>
+        <span>🦌</span>
+      </div>
+      <div class="wood-sign">
+        <div class="poster-title">12/24 聖誕餐</div>
+        <div class="poster-subtitle"><span class="star-gold">★</span> 點調查 <span class="star-gold">★</span></div>
+      </div>
+    </header>
+
+    <main class="main-card">
+      <!-- 1. 填寫通關密碼畫面 (密碼: 3A) -->
+      <section id="entryGateSection" class="gate-box">
+        <div class="gate-icon">🎄🔐</div>
+        <div class="gate-title">請輸入班級通關密碼開始填寫</div>
+        <p class="gate-desc">為確保為 3A 班師生及家長本人填寫，<br>請輸入班級通知上的填寫密碼。</p>
+        <div class="gate-input-wrap">
+          <input type="text" id="entryPwdInput" class="gate-input" placeholder="請輸入密碼" maxlength="10" autocomplete="off" />
+        </div>
+        <button type="button" id="unlockEntryBtn" class="btn-primary">🎁 進入點餐表單</button>
+
+        <div class="gate-footer-link">
+          <button type="button" id="directReportGateBtn" class="link-btn">👩‍🏫 老師查看報表 →</button>
+        </div>
+      </section>
+
+      <!-- 2. 已解鎖主內容區 -->
+      <div id="appMainSection" class="hidden">
+        <!-- 分頁切換 -->
+        <nav class="nav-tabs">
+          <button type="button" id="tabFormBtn" class="nav-tab active">🍔 填寫點餐</button>
+          <button type="button" id="tabReportBtn" class="nav-tab">📊 統計報表 (43人)</button>
+        </nav>
+
+        <!-- 雲端連線狀態提示 -->
+        <div class="sync-banner">
+          <span id="syncStatusText">☁️ 已連線至 Google 雲端試算表</span>
+          <button type="button" id="refreshCloudBtn" class="mini-btn" style="margin:0;">🔄 同步最新</button>
+        </div>
+
+        <!-- 分頁 A：填寫點餐表單 -->
+        <section id="formTabPanel">
+          <p class="intro-text">
+            各位家長您好！<br>
+            12/24 聖誕節聚餐將訂購<span class="highlight-red">麥當勞套餐</span>，<br>
+            請協助填寫餐點選擇，方便統計訂購數量！
+          </p>
+
+          <!-- 套餐內容固定不變 -->
+          <div class="combo-box">
+            <div style="text-align:center;">
+              <span class="ribbon-tag">套餐內容（固定不變）</span>
+            </div>
+            <div class="combo-content">
+              <div class="combo-icons">
+                <span>🍟</span>
+                <span style="font-size:1.3rem;font-weight:900;color:#d9480f;">+</span>
+                <span>🌽🥣</span>
+              </div>
+              <div class="combo-list">
+                <div>麥當勞主食</div>
+                <div>＋ 中薯條</div>
+                <div>＋ 小杯玉米濃湯</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 種主食選擇 -->
+          <div class="form-section">
+            <div class="section-banner">主食請從以下 <span class="num-big">4</span> 種選擇</div>
+            <div class="meal-grid" id="mealGrid">
+              <div class="meal-card" data-meal-id="1" data-meal-name="1. 六塊雞塊">
+                <div class="check-box">✓</div>
+                <div class="meal-emoji">🍗</div>
+                <div class="meal-name">1. 六塊雞塊</div>
+              </div>
+              <div class="meal-card" data-meal-id="2" data-meal-name="2. 麥香雞">
+                <div class="check-box">✓</div>
+                <div class="meal-emoji">🍔</div>
+                <div class="meal-name">2. 麥香雞</div>
+              </div>
+              <div class="meal-card" data-meal-id="3" data-meal-name="3. 麥香魚">
+                <div class="check-box">✓</div>
+                <div class="meal-emoji">🐟</div>
+                <div class="meal-name">3. 麥香魚</div>
+              </div>
+              <div class="meal-card" data-meal-id="4" data-meal-name="4. 雙層牛肉吉事堡">
+                <div class="check-box">✓</div>
+                <div class="meal-emoji"> Cheeseburger </div>
+                <div class="meal-name">4. 雙層牛肉吉事堡</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 漢堡統一規格提醒 -->
+          <div class="notice-bar">
+            <span class="notice-icon">!</span>
+            <span>漢堡統一規格，<span class="highlight-red">無法客製化</span>，敬請見諒！</span>
+          </div>
+
+          <!-- 座號/身份 與 姓名 (無家長簽名) -->
+          <div id="existingHint" class="existing-hint"></div>
+
+          <div class="identity-grid">
+            <div class="field-group">
+              <label for="rosterSelect">座號 / 身份 <span class="highlight-red">*</span></label>
+              <select id="rosterSelect" class="field-control">
+                <option value="">-- 請選擇座號或老師 --</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="personNameInput">姓名 <span class="highlight-red">*</span></label>
+              <input type="text" id="personNameInput" class="field-control" placeholder="請輸入學生或老師姓名" maxlength="20" />
+            </div>
+          </div>
+
+          <div class="submit-area">
+            <button type="button" id="submitOrderBtn" class="btn-primary">🎄 送出點餐選擇</button>
+          </div>
+
+          <div class="footer-note">
+            ❄️ 請大家記得於期限內完成填寫，讓我們一起開心迎接聖誕節！❤️
+          </div>
+        </section>
+
+        <!-- 分頁 B：統計報表 (需密碼 2026) -->
+        <section id="reportTabPanel" class="hidden">
+          <div class="report-header-bar">
+            <div class="report-title">📊 3A班 聖誕餐訂購統計報表</div>
+            <div class="report-actions">
+              <button type="button" id="copySummaryBtn" class="btn-outline">📋 複製訂餐摘要</button>
+              <button type="button" id="exportCsvBtn" class="btn-outline">📥 匯出 Excel CSV</button>
+              <button type="button" id="lockReportBtn" class="btn-outline">🔒 鎖定報表</button>
+            </div>
+          </div>
+
+          <!-- KPI 總覽 -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">全班總人數</div>
+              <div class="kpi-val">43 人</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">已完成填寫</div>
+              <div class="kpi-val green" id="kpiFilled">0 人</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">尚未填寫</div>
+              <div class="kpi-val" id="kpiUnfilled">43 人</div>
+            </div>
+          </div>
+
+          <!-- 各主食數量統計 -->
+          <div class="stats-box">
+            <h3>🍔 麥當勞套餐數量統計</h3>
+            <div id="mealBarsContainer"></div>
+            <div class="sides-summary" id="sidesSummary">
+              <span>🍟 中薯條：<strong>0</strong> 份</span>
+              <span>🌽 小杯玉米濃湯：<strong>0</strong> 杯</span>
+            </div>
+          </div>
+
+          <!-- 未填寫提醒名單 -->
+          <div class="unfilled-box" id="unfilledListBox"></div>
+
+          <!-- 42 人完整明細表 -->
+          <div class="filter-bar">
+            <button type="button" class="filter-chip active" data-filter="all">全部 (43)</button>
+            <button type="button" class="filter-chip" data-filter="filled">已填寫 (<span id="filterFilledCount">0</span>)</button>
+            <button type="button" class="filter-chip" data-filter="unfilled">未填寫 (<span id="filterUnfilledCount">43</span>)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>座號/身份</th>
+                  <th>狀態</th>
+                  <th>姓名</th>
+                  <th>主食選擇</th>
+                  <th>更新時間</th>
+                  <th class="no-print">操作</th>
+                </tr>
+              </thead>
+              <tbody id="rosterTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 報表密碼驗證彈窗 (密碼: 2026) -->
+  <div id="reportAuthModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="font-size:2.5rem;margin-bottom:8px;">👩‍🏫🔐</div>
+      <h3 style="font-size:1.25rem;font-weight:900;color:#124a27;margin-bottom:6px;">老師報表管理驗證</h3>
+      <p style="font-size:0.92rem;color:#5c6378;margin-bottom:16px;">請輸入報表查看密碼以檢視全班 43 人明細與匯出資料。</p>
+      <div style="margin-bottom:14px;">
+        <input type="password" id="reportPwdInput" class="gate-input" placeholder="請輸入報表密碼" maxlength="10" inputmode="numeric" />
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button type="button" id="cancelReportAuthBtn" class="btn-outline" style="flex:1;justify-content:center;">取消</button>
+        <button type="button" id="confirmReportAuthBtn" class="btn-primary btn-green" style="flex:1;">解鎖報表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ==========================================
+    // 系統設定與密碼
+    // ==========================================
+    const ENTRY_PASSWORD = '3A';
+    const REPORT_PASSWORD = '2026';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytEnAOt4F3oxuyyJGKjFB98lyXf3NvyGhzk0_kLmB5Xz1uf60BYLIGd2IZpLPQUZNw/exec';
+    const STORAGE_KEY = '3a_christmas_meal_2026_records';
+
+    const MEAL_OPTIONS = [
+      { id: '1', name: '1. 六塊雞塊' },
+      { id: '2', name: '2. 麥香雞' },
+      { id: '3', name: '3. 麥香魚' },
+      { id: '4', name: '4. 雙層牛肉吉事堡' }
+    ];
+
+    // 建立 1號 ~ 42號 + 老師 (共 43 人)
+    const ROSTER = [];
+    for (let i = 1; i <= 42; i++) {
+      ROSTER.push({ id: String(i), label: `${i}號` });
+    }
+    ROSTER.push({ id: 'teacher', label: '老師' });
+
+    // 狀態變數
+    let recordsMap = {};
+    let selectedMealId = '';
+    let isEntryUnlocked = false;
+    let isReportUnlocked = false;
+    let currentFilter = 'all';
+
+    // DOM 元素
+    const entryGateSection = document.getElementById('entryGateSection');
+    const appMainSection = document.getElementById('appMainSection');
+    const entryPwdInput = document.getElementById('entryPwdInput');
+    const unlockEntryBtn = document.getElementById('unlockEntryBtn');
+    const directReportGateBtn = document.getElementById('directReportGateBtn');
+
+    const tabFormBtn = document.getElementById('tabFormBtn');
+    const tabReportBtn = document.getElementById('tabReportBtn');
+    const formTabPanel = document.getElementById('formTabPanel');
+    const reportTabPanel = document.getElementById('reportTabPanel');
+
+    const syncStatusText = document.getElementById('syncStatusText');
+    const refreshCloudBtn = document.getElementById('refreshCloudBtn');
+
+    const rosterSelect = document.getElementById('rosterSelect');
+    const personNameInput = document.getElementById('personNameInput');
+    const existingHint = document.getElementById('existingHint');
+    const submitOrderBtn = document.getElementById('submitOrderBtn');
+
+    const reportAuthModal = document.getElementById('reportAuthModal');
+    const reportPwdInput = document.getElementById('reportPwdInput');
+    const cancelReportAuthBtn = document.getElementById('cancelReportAuthBtn');
+    const confirmReportAuthBtn = document.getElementById('confirmReportAuthBtn');
+
+    // 修正第4張卡片的漢堡 emoji 顯示
+    document.querySelector('[data-meal-id="4"] .meal-emoji').textContent = '🍔';
+
+    // 初始化下拉選單
+    function initRosterSelect() {
+      ROSTER.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item.label;
+        rosterSelect.appendChild(opt);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // 載入本機快取並向 Google 試算表同步
+    function loadLocalRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) recordsMap = JSON.parse(raw) || {};
+      } catch (e) {
+        recordsMap = {};
+      }
+    }
+
+    function saveLocalRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(recordsMap));
+      } catch (e) {}
+    }
+
+    async function fetchCloudRecords(silent = false) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      syncStatusText.textContent = '⏳ 正在與 Google 試算表同步...';
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.status === 'ok' && data.records) {
+          recordsMap = data.records;
+          saveLocalRecords();
+          syncStatusText.textContent = `☁️ 雲端已同步（${new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })}）`;
+          if (isReportUnlocked) renderReport();
+          handleRosterChange();
+          if (!silent) showToast('✅ 已從雲端同步最新全班資料！');
+        }
+      } catch (err) {
+        syncStatusText.textContent = '⚠️ 雲端連線異常，目前顯示暫存資料';
+        if (!silent) showToast('⚠️ 雲端同步失敗，請確認網路或 Apps Script 權限');
+      }
+    }
+
+    async function pushCloudRecord(payload) {
+      if (!GOOGLE_SCRIPT_URL) return true;
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // 密碼 1：進入表單驗證 (3A)
+    function tryUnlockEntry() {
+      const val = entryPwdInput.value.trim().toUpperCase();
+      if (val === ENTRY_PASSWORD) {
+        isEntryUnlocked = true;
+        entryGateSection.classList.add('hidden');
+        appMainSection.classList.remove('hidden');
+        switchToFormTab();
+        fetchCloudRecords(true);
+        showToast('🎄 歡迎進入 3A班 聖誕餐調查！');
+      } else {
+        showToast('❌ 密碼錯誤，請輸入正確的班級通關密碼');
+        entryPwdInput.focus();
+      }
+    }
+
+    unlockEntryBtn.addEventListener('click', tryUnlockEntry);
+    entryPwdInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') tryUnlockEntry();
+    });
+
+    // 直接從門口點「老師查看報表」
+    directReportGateBtn.addEventListener('click', () => {
+      openReportAuthModal();
+    });
+
+    // 分頁切換
+    function switchToFormTab() {
+      tabFormBtn.classList.add('active');
+      tabReportBtn.classList.remove('active');
+      formTabPanel.classList.remove('hidden');
+      reportTabPanel.classList.add('hidden');
+    }
+
+    function switchToReportTab() {
+      if (!isReportUnlocked) {
+        openReportAuthModal();
+        return;
+      }
+      tabReportBtn.classList.add('active');
+      tabFormBtn.classList.remove('active');
+      reportTabPanel.classList.remove('hidden');
+      formTabPanel.classList.add('hidden');
+      renderReport();
+      fetchCloudRecords(true);
+    }
+
+    tabFormBtn.addEventListener('click', switchToFormTab);
+    tabReportBtn.addEventListener('click', switchToReportTab);
+    refreshCloudBtn.addEventListener('click', () => fetchCloudRecords(false));
+
+    // 報表密碼彈窗邏輯 (2026)
+    function openReportAuthModal() {
+      reportPwdInput.value = '';
+      reportAuthModal.classList.add('show');
+      setTimeout(() => reportPwdInput.focus(), 100);
+    }
+
+    function closeReportAuthModal() {
+      reportAuthModal.classList.remove('show');
+    }
+
+    function tryUnlockReport() {
+      const val = reportPwdInput.value.trim();
+      if (val === REPORT_PASSWORD) {
+        isReportUnlocked = true;
+        closeReportAuthModal();
+        entryGateSection.classList.add('hidden');
+        appMainSection.classList.remove('hidden');
+        switchToReportTab();
+        showToast('👩‍🏫 已解鎖老師統計報表');
+      } else {
+        showToast('❌ 報表密碼錯誤');
+        reportPwdInput.focus();
+      }
+    }
+
+    cancelReportAuthBtn.addEventListener('click', closeReportAuthModal);
+    confirmReportAuthBtn.addEventListener('click', tryUnlockReport);
+    reportPwdInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') tryUnlockReport();
+    });
+
+    document.getElementById('lockReportBtn').addEventListener('click', () => {
+      isReportUnlocked = false;
+      if (!isEntryUnlocked) {
+        appMainSection.classList.add('hidden');
+        entryGateSection.classList.remove('hidden');
+      } else {
+        switchToFormTab();
+      }
+      showToast('🔒 已鎖定統計報表');
+    });
+
+    // 主食卡片選擇
+    function selectMealCard(mealId) {
+      selectedMealId = mealId;
+      document.querySelectorAll('.meal-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.mealId === mealId);
+      });
+    }
+
+    document.querySelectorAll('.meal-card').forEach(card => {
+      card.addEventListener('click', () => {
+        selectMealCard(card.dataset.mealId);
+      });
+    });
+
+    // 選擇座號時檢查是否已有舊紀錄
+    function handleRosterChange() {
+      const id = rosterSelect.value;
+      if (!id || !recordsMap[id]) {
+        existingHint.style.display = 'none';
+        return;
+      }
+      const rec = recordsMap[id];
+      existingHint.style.display = 'block';
+      existingHint.innerHTML = `💡 <strong>${rec.label}（${rec.name}）</strong>先前已選過「<strong>${rec.mealName}</strong>」，可直接修改後重新送出覆蓋。`;
+      if (!personNameInput.value.trim()) {
+        personNameInput.value = rec.name;
+      }
+      if (!selectedMealId && rec.mealId) {
+        selectMealCard(rec.mealId);
+      }
+    }
+
+    rosterSelect.addEventListener('change', () => {
+      const id = rosterSelect.value;
+      if (id && recordsMap[id]) {
+        personNameInput.value = recordsMap[id].name || '';
+        selectMealCard(recordsMap[id].mealId || '');
+      }
+      handleRosterChange();
+    });
+
+    // 送出點餐
+    submitOrderBtn.addEventListener('click', async () => {
+      const id = rosterSelect.value;
+      const name = personNameInput.value.trim();
+
+      if (!selectedMealId) {
+        showToast('⚠️ 請先點選 1 種麥當勞主食！');
+        return;
+      }
+      if (!id) {
+        showToast('⚠️ 請選擇座號或老師！');
+        rosterSelect.focus();
+        return;
+      }
+      if (!name) {
+        showToast('⚠️ 請輸入姓名！');
+        personNameInput.focus();
+        return;
+      }
+
+      const rosterItem = ROSTER.find(r => r.id === id);
+      const mealItem = MEAL_OPTIONS.find(m => m.id === selectedMealId);
+      const nowStr = new Date().toLocaleString('zh-TW', {
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const recordObj = {
+        id: id,
+        label: rosterItem.label,
+        name: name,
+        mealId: mealItem.id,
+        mealName: mealItem.name,
+        updatedAt: nowStr
+      };
+
+      submitOrderBtn.disabled = true;
+      submitOrderBtn.textContent = '⏳ 正在送出至雲端...';
+
+      recordsMap[id] = recordObj;
+      saveLocalRecords();
+
+      await pushCloudRecord({
+        action: 'upsert',
+        id: id,
+        label: rosterItem.label,
+        name: name,
+        mealId: mealItem.id,
+        mealName: mealItem.name
+      });
+
+      submitOrderBtn.disabled = false;
+      submitOrderBtn.textContent = '🎄 送出點餐選擇';
+
+      showToast(`🎉 ${rosterItem.label} ${name} 已成功送出「${mealItem.name}」！`);
+
+      // 清空表單方便下一位填寫
+      rosterSelect.value = '';
+      personNameInput.value = '';
+      selectMealCard('');
+      existingHint.style.display = 'none';
+
+      // 延遲 1.2 秒向雲端抓一次最新狀態
+      setTimeout(() => fetchCloudRecords(true), 1200);
+    });
+
+    // 渲染報表
+    function renderReport() {
+      const total = ROSTER.length; // 43
+      let filledCount = 0;
+      const mealCounts = { '1': 0, '2': 0, '3': 0, '4': 0 };
+      const unfilledLabels = [];
+
+      ROSTER.forEach(item => {
+        const rec = recordsMap[item.id];
+        if (rec && rec.mealId) {
+          filledCount++;
+          if (mealCounts[rec.mealId] !== undefined) {
+            mealCounts[rec.mealId]++;
+          }
+        } else {
+          unfilledLabels.push(item.label);
+        }
+      });
+
+      const unfilledCount = total - filledCount;
+
+      document.getElementById('kpiFilled').textContent = `${filledCount} 人`;
+      document.getElementById('kpiUnfilled').textContent = `${unfilledCount} 人`;
+      document.getElementById('filterFilledCount').textContent = filledCount;
+      document.getElementById('filterUnfilledCount').textContent = unfilledCount;
+
+      // 長條圖
+      const barsHtml = MEAL_OPTIONS.map(m => {
+        const cnt = mealCounts[m.id] || 0;
+        const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-info">
+              <span>${m.name}</span>
+              <span>${cnt} 份</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('mealBarsContainer').innerHTML = barsHtml;
+
+      document.getElementById('sidesSummary').innerHTML = `
+        <span>🍟 中薯條：<strong>${filledCount}</strong> 份</span>
+        <span>🌽 小杯玉米濃湯：<strong>${filledCount}</strong> 杯</span>
+      `;
+
+      // 未填寫名單
+      const unfilledBox = document.getElementById('unfilledListBox');
+      if (unfilledCount === 0) {
+        unfilledBox.innerHTML = '🎉 <strong>全班 43 人（1號～42號＋老師）皆已完成填寫！</strong>';
+      } else {
+        unfilledBox.innerHTML = `⏰ <strong>尚未填寫名單（共 ${unfilledCount} 人）：</strong><br>${unfilledLabels.join('、')}`;
+      }
+
+      // 明細表格
+      const tbody = document.getElementById('rosterTableBody');
+      tbody.innerHTML = '';
+
+      ROSTER.forEach(item => {
+        const rec = recordsMap[item.id];
+        const isDone = Boolean(rec && rec.mealId);
+
+        if (currentFilter === 'filled' && !isDone) return;
+        if (currentFilter === 'unfilled' && isDone) return;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${item.label}</strong></td>
+          <td>${isDone ? '<span class="badge-done">已填寫</span>' : '<span class="badge-pending">未填寫</span>'}</td>
+          <td>${isDone ? escapeHtml(rec.name) : '-'}</td>
+          <td>${isDone ? escapeHtml(rec.mealName) : '-'}</td>
+          <td style="font-size:0.82rem;color:#6c757d;">${isDone ? escapeHtml(rec.updatedAt || '') : '-'}</td>
+          <td class="no-print">
+            <button type="button" class="mini-btn" onclick="editPerson('${item.id}')">${isDone ? '修改' : '代填'}</button>
+            ${isDone ? `<button type="button" class="mini-btn danger" onclick="deletePerson('${item.id}')">清除</button>` : ''}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 報表篩選按鈕
+    document.querySelectorAll('.filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderReport();
+      });
+    });
+
+    // 老師代填/修改
+    window.editPerson = function(id) {
+      isEntryUnlocked = true;
+      switchToFormTab();
+      rosterSelect.value = id;
+      const rec = recordsMap[id];
+      if (rec) {
+        personNameInput.value = rec.name || '';
+        selectMealCard(rec.mealId || '');
+      } else {
+        personNameInput.value = id === 'teacher' ? '老師' : '';
+        selectMealCard('');
+      }
+      handleRosterChange();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // 老師清除單筆
+    window.deletePerson = async function(id) {
+      const item = ROSTER.find(r => r.id === id);
+      if (!confirm(`確定要清除「${item.label}」的點餐紀錄嗎？`)) return;
+      delete recordsMap[id];
+      saveLocalRecords();
+      renderReport();
+      await pushCloudRecord({ action: 'delete', id: id });
+      showToast(`🗑️ 已清除 ${item.label} 的紀錄`);
+    };
+
+    // 複製 LINE 訂餐摘要
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const mealCounts = { '1': 0, '2': 0, '3': 0, '4': 0 };
+      let filledCount = 0;
+      const unfilledLabels = [];
+
+      ROSTER.forEach(item => {
+        const rec = recordsMap[item.id];
+        if (rec && rec.mealId) {
+          filledCount++;
+          mealCounts[rec.mealId]++;
+        } else {
+          unfilledLabels.push(item.label);
+        }
+      });
+
+      const lines = [
+        '🎄【3A班 12/24 聖誕餐訂購統計】',
+        `已填寫：${filledCount} / 43 人`,
+        '--------------------',
+        `1. 六塊雞塊餐：${mealCounts['1']} 份`,
+        `2. 麥香雞餐：${mealCounts['2']} 份`,
+        `3. 麥香魚餐：${mealCounts['3']} 份`,
+        `4. 雙層牛肉吉事堡餐：${mealCounts['4']} 份`,
+        '（以上均含中薯條＋小杯玉米濃湯）',
+        '--------------------',
+        unfilledLabels.length > 0
+          ? `尚未填寫（${unfilledLabels.length}人）：${unfilledLabels.join('、')}`
+          : '✅ 全班 43 人皆已完成填寫！'
+      ];
+
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('📋 已複製統計摘要，可直接貼上到 LINE！');
+      }).catch(() => {
+        alert(lines.join('\n'));
+      });
+    });
+
+    // 匯出 CSV
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [['座號/身份', '狀態', '姓名', '主食選擇', '附餐內容', '更新時間']];
+      ROSTER.forEach(item => {
+        const rec = recordsMap[item.id];
+        if (rec && rec.mealId) {
+          rows.push([item.label, '已填寫', rec.name, rec.mealName, '中薯條 + 小杯玉米濃湯', rec.updatedAt || '']);
+        } else {
+          rows.push([item.label, '未填寫', '', '', '', '']);
+        }
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '3A班_1224聖誕餐調查報表_43人.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📥 已下載 43 人統計報表 CSV！');
+    });
+
+    // 啟動初始化
+    initRosterSelect();
+    loadLocalRecords();
+  </script>
+</body>
+</html>
